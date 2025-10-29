@@ -1,73 +1,65 @@
-# React + TypeScript + Vite
+# ⚡ GitHub Repository Search & Bookmark App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A **production-ready React micro-app** that allows users to **search** for GitHub repositories and **bookmark** their favorites.  
+Built with **React + Redux + TypeScript + Tailwind CSS**, the app focuses on clean architecture, performance, and maintainability.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Live Demo
+🔗 [View Deployed App](https://6901d708f52a1785c1cd500b--github-0search.netlify.app/)
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 📦 Features
 
-## Expanding the ESLint configuration
+### 🔍 Search
+- Search for repositories using GitHub’s **public REST API**.  
+- Debounced input (≥300ms) prevents excessive API calls.  
+- Displays top 30 repositories with:
+  - Repository name
+  - Description
+  - Star count
+  - Language
+  - Owner avatar  
+- Handles **loading**, **error**, and **empty states** gracefully.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### ⭐ Bookmarks
+- Bookmark/unbookmark repositories easily.
+- Persist bookmarks using **localStorage** (they survive reloads).
+- "Show Bookmarked Only" filter toggle to view saved repos.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### ⚡ Performance
+- Uses `React.memo`, `useCallback`, and `useSelector` to avoid unnecessary re-renders.
+- Debouncing implemented for efficient API usage.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### 🧩 Tooling
+- Written in **React + TypeScript**
+- **Redux Toolkit** for state management  
+- **ESLint** and **Prettier** configured — zero lint warnings  
+- **Tailwind CSS** for fast and responsive styling  
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🛠️ Installation & Setup
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 1. Clone the Repository
+```bash
+git clone https://github.com/Rajkumar-pr/github-search.git
+cd github-search
+2. Install Dependencies
+npm install
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+3. Run the Development Server
+npm run dev
+
+
+Open http://localhost:5173
+ in your browser.
+
+4. Build for Production
+npm run build
+
+5. Run Linter
+npm run lint
+
+
